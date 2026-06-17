@@ -1,4 +1,5 @@
-FROM ghcr.io/loong64/alpine:edge
+ARG LOONG_ALPINE_VERSION=3.24
+FROM ghcr.io/loong64/alpine:${LOONG_ALPINE_VERSION}
 
 ARG TARGETPLATFORM
 ARG INSTALL_FFMPEG=false

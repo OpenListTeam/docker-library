@@ -25,6 +25,7 @@ env:
   GHCR_ORG_NAME: ${{ github.event.inputs.ghcr_org_name || vars.GHCR_ORG_NAME || github.repository_owner }}
   GHCR_REGISTRY: ghcr.io
   ARIA2_VERSION: ${{ github.event.inputs.aria2_version || '1.37.0' }}
+  ALPINE_VERSION: ${{ vars.ALPINE_VERSION || '3.24' }}
 
 permissions:
   packages: write
@@ -93,6 +94,8 @@ jobs:
           pull: true
           no-cache: true
           build-args: |
+            ALPINE_VERSION=${{ env.ALPINE_VERSION }}
+            LOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}
             ARIA2_VERSION=${{ env.ARIA2_VERSION }}
           tags: |
             ${{ env.DOCKERHUB_ORG_NAME }}/${{ env.IMAGE_NAME }}
