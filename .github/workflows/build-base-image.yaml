@@ -31,13 +31,13 @@ jobs:
         image: ["base", "ffmpeg", "aria2", "aio"]
         include:
           - image: "base"
-            build_arg: "ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nLOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}"
+            build_arg: ""
           - image: "ffmpeg"
-            build_arg: "ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nLOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nINSTALL_FFMPEG=true"
+            build_arg: "INSTALL_FFMPEG=true"
           - image: "aria2"
-            build_arg: "ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nLOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nINSTALL_ARIA2=true"
+            build_arg: "INSTALL_ARIA2=true"
           - image: "aio"
-            build_arg: "ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nLOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nINSTALL_FFMPEG=true\nINSTALL_ARIA2=true"
+            build_arg: "INSTALL_FFMPEG=true\nINSTALL_ARIA2=true"
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -70,7 +70,9 @@ jobs:
           push: true
           pull: true
           no-cache: true
-          build-args: ${{ matrix.build_arg }}
+          build-args: |
+            ${{ matrix.build_arg }}
+            ALPINE_VERSION=${{ env.ALPINE_VERSION }}
           tags: |
             ${{ env.DOCKERHUB_ORG_NAME }}/${{ env.IMAGE_NAME }}
             ${{ env.GHCR_REGISTRY }}/${{ env.GHCR_ORG_NAME }}/${{ env.IMAGE_NAME }}
@@ -100,13 +102,13 @@ jobs:
         image: ["base", "ffmpeg", "aria2", "aio"]
         include:
           - image: "base"
-            build_arg: "ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nLOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}"
+            build_arg: ""
           - image: "ffmpeg"
-            build_arg: "ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nLOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nINSTALL_FFMPEG=true"
+            build_arg: "INSTALL_FFMPEG=true"
           - image: "aria2"
-            build_arg: "ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nLOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nINSTALL_ARIA2=true"
+            build_arg: "INSTALL_ARIA2=true"
           - image: "aio"
-            build_arg: "ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nLOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}\nINSTALL_FFMPEG=true\nINSTALL_ARIA2=true"
+            build_arg: "INSTALL_FFMPEG=true\nINSTALL_ARIA2=true"
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -139,7 +141,9 @@ jobs:
           push: true
           pull: true
           no-cache: true
-          build-args: ${{ matrix.build_arg }}
+          build-args: |
+            ${{ matrix.build_arg }}
+            LOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}
           tags: |
             ${{ env.DOCKERHUB_ORG_NAME }}/${{ env.IMAGE_NAME }}
             ${{ env.GHCR_REGISTRY }}/${{ env.GHCR_ORG_NAME }}/${{ env.IMAGE_NAME }}
