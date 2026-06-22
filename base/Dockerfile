@@ -1,4 +1,5 @@
-FROM docker.io/library/alpine:edge
+ARG ALPINE_VERSION=3.24
+FROM docker.io/library/alpine:${ALPINE_VERSION}
 
 ARG TARGETPLATFORM
 ARG INSTALL_FFMPEG=false

@@ -11,11 +11,12 @@ on:
 
 env:
   IMAGE_NAME: ${{ github.event.inputs.image_name || 'openlist-base-image' }}
-  DOCKERHUB_ORG_NAME: ${{ vars.DOCKERHUB_ORG_NAME || 'openlistteam' }}
-  GHCR_ORG_NAME: ${{ vars.GHCR_ORG_NAME || 'openlistteam' }}
+  DOCKERHUB_ORG_NAME: ${{ vars.DOCKERHUB_ORG_NAME || github.repository_owner }}
+  GHCR_ORG_NAME: ${{ vars.GHCR_ORG_NAME || github.repository_owner }}
   GHCR_REGISTRY: ghcr.io
   RELEASE_PLATFORMS: 'linux/amd64,linux/arm64,linux/arm/v7,linux/386,linux/arm/v6,linux/ppc64le,linux/riscv64'
   LOONG64_PLATFORM: 'linux/loong64'
+  ALPINE_VERSION: ${{ vars.ALPINE_VERSION || '3.24' }}
 
 permissions:
   packages: write
@@ -69,7 +70,9 @@ jobs:
           push: true
           pull: true
           no-cache: true
-          build-args: ${{ matrix.build_arg }}
+          build-args: |
+            ${{ matrix.build_arg }}
+            ALPINE_VERSION=${{ env.ALPINE_VERSION }}
           tags: |
             ${{ env.DOCKERHUB_ORG_NAME }}/${{ env.IMAGE_NAME }}
             ${{ env.GHCR_REGISTRY }}/${{ env.GHCR_ORG_NAME }}/${{ env.IMAGE_NAME }}
@@ -138,7 +141,9 @@ jobs:
           push: true
           pull: true
           no-cache: true
-          build-args: ${{ matrix.build_arg }}
+          build-args: |
+            ${{ matrix.build_arg }}
+            LOONG_ALPINE_VERSION=${{ env.ALPINE_VERSION }}
           tags: |
             ${{ env.DOCKERHUB_ORG_NAME }}/${{ env.IMAGE_NAME }}
             ${{ env.GHCR_REGISTRY }}/${{ env.GHCR_ORG_NAME }}/${{ env.IMAGE_NAME }}
