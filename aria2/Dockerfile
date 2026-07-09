@@ -1,5 +1,5 @@
 ARG ALPINE_VERSION=3.24
-FROM alpine:${ALPINE_VERSION} AS build
+FROM registry.alpinelinux.org/img/alpine:${ALPINE_VERSION} AS build
 ARG ARIA2_VERSION=1.37.0
 LABEL org.opencontainers.image.authors="The OpenList Team" \
     org.opencontainers.image.base.name="docker.io/openlistteam/openlist-aria2-standalone:${ARIA2_VERSION}" \
@@ -21,7 +21,7 @@ RUN cd /tmp/aria2-${ARIA2_VERSION} && \
     make -j$(nproc) && \
     make install
 
-FROM alpine:${ALPINE_VERSION}
+FROM registry.alpinelinux.org/img/alpine:${ALPINE_VERSION}
 ARG ARIA2_VERSION=1.37.0
 LABEL org.opencontainers.image.authors="The OpenList Team" \
     org.opencontainers.image.base.name="docker.io/openlistteam/openlist-aria2-standalone:${ARIA2_VERSION}" \

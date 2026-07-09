@@ -60,7 +60,7 @@ jobs:
             dockerfile: ./aria2/Dockerfile
           - name: linux-loong64
             platforms: linux/loong64
-            dockerfile: ./aria2/Dockerfile.loong64
+            dockerfile: ./aria2/Dockerfile
 
     steps:
       - name: Checkout code
